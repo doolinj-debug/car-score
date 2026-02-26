@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Car {
+  id        String   @id @default(cuid())
+  price     Int
+  mileage   Int
+  trim      String
+  region    String
+  vin       String?
+  score     Int      // 0..100 (stored output only)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([trim, region])
+  @@index([score])
+}
